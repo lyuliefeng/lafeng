@@ -5,6 +5,16 @@
 
 ![主界面](lafeng-tauri/docs/screenshot-main.png)
 
+## 下载安装（v0.2.0）
+
+| 平台 | 直接下载 | 说明 |
+|---|---|---|
+| macOS (Apple Silicon) | [lafeng-0.2.0-arm64.dmg](https://github.com/lyuliefeng/lafeng/releases/download/v0.2.0/lafeng-0.2.0-arm64.dmg) | 1.9 MB；首次打开需右键 → 打开（ad-hoc 签名、未公证）；运行需 Python 3.9+ 与 aria2c / yt-dlp / ffmpeg / hf |
+| Windows (x64) | [lafeng-0.2.0-x64-setup.exe](https://github.com/lyuliefeng/lafeng/releases/download/v0.2.0/lafeng-0.2.0-x64-setup.exe) | 1.4 MB NSIS 安装包；cargo-xwin 交叉编译、**未在 Windows 实机验证**；未签名（SmartScreen 选「仍要运行」）；需 Python 3.10+ 与引擎在 PATH，见 `lafeng-tauri/docs/WINDOWS.md` |
+| Android (arm64-v8a · 7.0+) | [lafeng-0.2.0-android-arm64.apk](https://github.com/lyuliefeng/lafeng/releases/download/v0.2.0/lafeng-0.2.0-android-arm64.apk) | 7.3 MB 已签名；**精简直链版**（4 段并发 / 断点续传 / 暂停继续 / 速度 ETA）；视频站与 HF 仓库请用桌面版，详见 `lafeng-tauri/docs/ANDROID.md` |
+
+SHA-256 校验和与版本说明见 [Releases · v0.2.0](https://github.com/lyuliefeng/lafeng/releases/tag/v0.2.0)。
+
 ## 这个仓库里有什么
 
 | 目录 | 说明 |
