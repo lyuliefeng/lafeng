@@ -1,0 +1,21 @@
+{
+  "name": "lafeng",
+  "productName": "拉风",
+  "version": "0.1.0",
+  "description": "拉风 · 本地高速下载台（aria2c / yt-dlp / ffmpeg / hf）",
+  "main": "main.js",
+  "private": true,
+  "author": "lyuliefeng",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icons": "python3 scripts/make_icons.py",
+    "dist:dir": "electron-builder --dir",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dlkit"
+version = "0.1.0"
+description = "个人下载台：aria2c 多线程 + yt-dlp 视频嗅探 + huggingface hf download + ffmpeg 合并"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+dl = "dlkit.cli:main"
+
+[tool.setuptools]
+packages = ["dlkit"]

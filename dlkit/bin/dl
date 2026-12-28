@@ -1,0 +1,24 @@
+#!/bin/sh
+# dlkit 启动器：不依赖 pip，直接跑仓库里的源码。
+# 可用环境变量：DLKIT_PYTHON 指定解释器（需 3.9+），DLKIT_HOME 指定数据目录。
+# 注意：`dl` 可能是 /opt/homebrew/bin/dl 的软链，先逐级解开软链再定位仓库根，
+# 否则从任意目录敲 `dl` 会算错 PYTHONPATH（cwd 里恰好有同名 dlkit/ 目录时还会被命名空间包遮住）。
+self="$0"
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case "$link" in
+    /*) self="$link" ;;
+    *) self="$(dirname -- "$self")/$link" ;;
+  esac
+done
+DIR=$(CDPATH= cd -- "$(dirname -- "$self")/.." && pwd)
+
+if [ -n "$DLKIT_PYTHON" ]; then
+  PY="$DLKIT_PYTHON"
+elif command -v python3 >/dev/null 2>&1; then
+  PY=python3
+else
+  PY=/opt/homebrew/bin/python3
+fi
+
+PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m dlkit "$@"

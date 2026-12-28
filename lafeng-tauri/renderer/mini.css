@@ -1,0 +1,40 @@
+:root {
+  --card: #ffffff; --ink: #1e1c19; --ink-2: #5b564e; --ink-3: #8c867c;
+  --accent: #0c6f66; --track: rgba(38, 30, 18, .09); --amber: #b07a1f;
+  --shadow: 0 10px 26px -12px rgba(20, 14, 6, .5), 0 0 0 1px rgba(38, 30, 18, .08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card: #202327; --ink: #eef0f2; --ink-2: #b0b6be; --ink-3: #7e858e;
+    --accent: #35b0a4; --track: rgba(255, 255, 255, .10); --amber: #d2a04a;
+    --shadow: 0 12px 30px -12px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .09);
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; background: transparent; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+  user-select: none; -webkit-font-smoothing: antialiased;
+}
+.mini {
+  width: 100%; height: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 0 14px 0 12px; background: var(--card); border-radius: 16px;
+  box-shadow: var(--shadow); cursor: pointer; color: var(--ink);
+  transition: transform .12s ease;
+}
+.mini:hover { transform: scale(1.015); }
+.mini:active { transform: scale(.99); }
+.logo { width: 30px; height: 30px; border-radius: 9px; flex: none; box-shadow: 0 4px 10px -5px rgba(8, 70, 65, .6); }
+.info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.line1 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.name { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.05px; }
+.stat { font-size: 11.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
+.stat.idle { color: var(--ink-3); font-weight: 500; }
+.bar { height: 4px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.bar > i {
+  display: block; height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, #139183, var(--accent)); transition: width .4s ease;
+}
+.bar.indet > i { width: 35% !important; animation: indet 1.3s ease-in-out infinite; }
+.bar.paused > i { background: var(--amber); }
+@keyframes indet { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }

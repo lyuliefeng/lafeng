@@ -1,0 +1,45 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+target/
+build/
+!lafeng/build/
+*.dmg
+*.exe
+*.msi
+*.apk
+*.aab
+*.idsig
+*.blockmap
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统 / 编辑器
+.DS_Store
+.idea/
+*.iml
+
+# Android 生成/本地产物（保留手改的工程源码）
+lafeng-tauri/src-tauri/gen/schemas/
+lafeng-tauri/src-tauri/gen/android/.gradle/
+lafeng-tauri/src-tauri/gen/android/build/
+lafeng-tauri/src-tauri/gen/android/app/build/
+lafeng-tauri/src-tauri/gen/android/local.properties
+lafeng-tauri/src-tauri/gen/android/key.properties
+lafeng-tauri/src-tauri/gen/android/keystore.properties
+lafeng-tauri/src-tauri/gen/android/app/src/main/assets/backend/
+lafeng-tauri/src-tauri/gen/android/app/src/main/assets/extension/
+
+# 签名密钥绝不入库
+lafeng-tauri/android-signing/
+*.jks
+*.keystore
+
+# 个人 / WorkBuddy 内部目录
+.workbuddy/
+*.miora

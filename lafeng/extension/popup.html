@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>拉风下载 · 嗅探</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/32.png" alt="">
+    <div class="ttl">拉风下载<span>嗅探</span></div>
+    <span class="conn" id="conn"><i></i><b id="connText">检测中…</b></span>
+  </header>
+
+  <section class="card">
+    <div class="k">当前页面</div>
+    <div class="url" id="pageUrl">—</div>
+    <button class="primary" id="pageBtn" type="button">用拉风下载此页视频</button>
+  </section>
+
+  <section class="card">
+    <div class="k-row"><span class="k">嗅到的媒体流</span><button class="link" id="clearBtn" type="button">清空</button></div>
+    <div id="list" class="list"></div>
+    <div id="empty" class="empty">还没嗅到媒体。先在页面里点开播放试试。</div>
+  </section>
+
+  <footer>
+    <label for="port">服务端口</label>
+    <input id="port" type="number" min="1" max="65535">
+    <button id="savePort" type="button">保存</button>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

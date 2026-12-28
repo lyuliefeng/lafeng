@@ -1,0 +1,60 @@
+appId: com.lafeng.downloader
+productName: 拉风
+copyright: Copyright © 2026 lyuliefeng
+directories:
+  output: dist
+  buildResources: build
+files:
+  - main.js
+  - preload.js
+  - package.json
+  - renderer/**
+  - assets/**
+extraResources:
+  - from: ../dlkit
+    to: backend
+    filter:
+      - "**/*"
+      - "!**/__pycache__/**"
+      - "!**/*.pyc"
+      - "!tests/**"
+  - from: extension
+    to: extension
+    filter:
+      - "**/*"
+asar: true
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
+mac:
+  category: public.app-category.utilities
+  icon: build/icon.icns
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - target: dir
+      arch:
+        - arm64
+    - target: dmg
+      arch:
+        - arm64
+dmg:
+  title: 拉风 ${version}
+  artifactName: lafeng-${version}-${arch}.dmg
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: 拉风
+  artifactName: lafeng-${version}-setup.${ext}
+linux:
+  icon: build/icon.png
+  category: Network
+  target:
+    - AppImage
